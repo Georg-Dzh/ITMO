@@ -1,0 +1,88 @@
+\documentclass[14pt]{extarticle}
+\usepackage[russian]{babel}
+\usepackage{tempora,amssymb,xcolor,tikz,graphicx}
+\usepackage[a4paper,margin=2cm]{geometry}
+
+\definecolor{blu}{RGB}{40,90,170}
+\definecolor{red}{RGB}{220,80,30}
+\definecolor{yel}{RGB}{245,180,20}
+
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.4}
+
+\tikzset{l/.style={font=\tiny,inner sep=1pt,above}}
+
+\newcommand{\seg}[3]{\tikz[baseline=1pt,#1]{
+  \draw[line width=1.4pt](0,0)--(.8,0);
+  \node[l]at(0,0){#2};\node[l]at(.8,0){#3};}}
+
+\newcommand{\ang}[4]{\tikz[baseline=0pt]{
+  \fill[#1](0,.6)--(-.2,0)--(.2,0)--cycle;
+  \node[l]at(0,.6){#2};
+  \node[l,below left]at(-.1,0){#3};
+  \node[l,below right]at(.1,0){#4};}}
+
+\newcommand{\UA}{\ang{yel}{A}{C}{B}}
+\newcommand{\UD}{\ang{black}{D}{F}{E}}
+\newcommand{\sBC}{\seg{black}{B}{C}}
+\newcommand{\sEF}{\seg{yel}{F}{E}}
+
+\begin{document}
+
+\begin{center}
+КНИГА I ПРЕДЛ. XXV. ТЕОРЕМА\hspace{2em}49
+\end{center}
+\bigskip
+
+\begin{minipage}[t]{0.56\textwidth}
+\setbox0=\hbox{\includegraphics[height=2.7\baselineskip]{image.png}}
+\noindent\hangindent=\dimexpr\wd0+4pt\relax \hangafter=-3
+\llap{\raisebox{-2\baselineskip}[0pt][0pt]{\box0}\hspace{4pt}}%
+\itshape
+сли у двух треугольников две стороны \seg{blu}{A}{B} и \seg{red}{A}{C}
+соответственно равны двум сторонам \seg{blu}{D}{E} и \seg{red}{D}{F}
+другого, но основания неравны, то угол над большим основанием \sBC{}
+одного треугольника меньше угла под меньшим основанием \seg{yel}{E}{F}
+другого.
+\upshape
+
+\begin{center}
+\UA{} $=$, $>$ или $<$ \UD
+
+\medskip
+\UA{} не равен \UD,\\
+поскольку если \UA{} $=$ \UD, то\\
+\sBC{} $=$ \sEF{} (пр.\,I.4),\\
+что противоречит гипотезе;
+
+\medskip
+\UA{} не меньше \UD,\\
+поскольку если \UA{} $<$ \UD,\\
+то \sBC{} $<$ \sEF{} (пр.\,I.24),\\
+что противоречит гипотезе.
+
+\medskip
+$\therefore$ \UA{} $>$ \UD.
+\end{center}
+
+\hfill\small ч.\,т.\,д.
+\end{minipage}\hfill
+\begin{minipage}[t]{0.38\textwidth}
+\vspace{0pt}
+\begin{tikzpicture}[scale=1.2,font=\tiny,thick]
+\fill[yel](1.8,4.3)--(1.45,3.47)--(2.08,3.45)--cycle;
+\draw[red](1.8,4.3)--(0,0);
+\draw[blu](1.8,4.3)--(2.9,1);
+\draw(0,0)--(2.9,1);
+\node[above]at(1.8,4.3){A};\node[right]at(2.9,1){B};\node[below left]at(0,0){C};
+
+\fill(1.8,-1.6)--(1.46,-2.43)--(1.94,-2.49)--cycle;
+\draw[red](1.8,-1.6)--(0,-6);
+\draw[blu](1.8,-1.6)--(2.35,-5.1);
+\draw[yel](0,-6)--(2.35,-5.1);
+\node[above]at(1.8,-1.6){D};\node[right]at(2.35,-5.1){E};\node[below left]at(0,-6){F};
+\end{tikzpicture}
+\end{minipage}
+
+\end{document}

@@ -1,0 +1,67 @@
+\documentclass[12pt,twocolumn]{extarticle}
+\usepackage{amsmath,amssymb,graphicx}
+\usepackage[a4paper,margin=1.5cm]{geometry}
+\usepackage[russian]{babel}
+\usepackage{tempora}
+\usepackage{fancyhdr}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[R]{\bfseries\thepage}
+
+\setcounter{page}{41}
+
+\begin{document}
+\fontsize{13.2}{16.2}\selectfont
+
+\includegraphics[width=0.9\columnwidth]{ris9.png}
+
+\textbf{Рис. 9.}
+
+\bigskip
+\includegraphics[width=0.9\columnwidth]{ris10.png}
+
+\textbf{Рис. 10.}
+
+\bigskip
+Итак, мы свели задачу о нахождении пифагоровых троек к вопросу о том, каким образом квадрат $b^2$ может быть преобразован в прямоугольник со сторонами длины $m$, $n$ одинаковой четности ($m\neq n$). Эта задача легко решается. Пусть $r\neq b$ --- делитель числа $b^2$ (но не обязательно --- делитель числа $b$), для которого $\dfrac{b^2}{r}$ имеет ту же четность, что и $r$. При этом $r$ должно быть той же четности, что и $b$, хотя это условие и недостаточно (почему?). Тогда прямоугольник со сторонами длины $m=r$ и $n=\dfrac{b^2}{r}$ может быть преобразован в «толстый гномон», являющийся разностью квадратов
+\[
+c^2=\left[\frac{b^2/r+r}{2}\right]^2 \quad\text{и}\quad a^2=\left[\frac{b^2/r-r}{2}\right]^2.
+\]
+Отметим, что $r$ может равняться 1 и что можно ограничиться делителями $r<b$ (почему?).
+
+Итак, все пифагоровы тройки имеют вид
+\[
+a=\frac{b^2-r^2}{2r},\quad b,\quad c=\frac{b^2+r^2}{2r},
+\]
+где $1\leqslant r<b$ --- такой делитель числа $b^2$, что $r$ и $b^2/r$ имеют одинаковую четность (совпадающую с четностью $b$). Пользуясь этим правилом, можно выписывать пифагоровы тройки 
+\includegraphics[width=0.9\columnwidth]{ris11.png}
+
+\textbf{Рис. 11.}
+
+\bigskip
+автоматически. Попробуйте проделать это; для контроля мы приводим таблицу пифагоровых троек с $b$ из первого десятка:
+
+
+\begin{center}
+\renewcommand{\arraystretch}{1.5}
+\setlength{\tabcolsep}{22pt}
+\begin{tabular}{|c|c|c|c|}
+\hline
+$b$ & $r$ & $a$ & $c$ \\ \hline
+3 & 1 & 4 & 5 \\ \hline
+4 & 2 & 3 & 5 \\ \hline
+5 & 1 & 12 & 13 \\ \hline
+6 & 2 & 8 & 10 \\ \hline
+7 & 1 & 24 & 25 \\ \hline
+8 & 2 & 15 & 17 \\ \hline
+8 & 4 & 6 & 10 \\ \hline
+9 & 1 & 40 & 41 \\ \hline
+9 & 3 & 12 & 15 \\ \hline
+10 & 2 & 24 & 26 \\ \hline
+\end{tabular}
+\end{center}
+
+В таблице встречаются тройки $a$, $b$, $c$, отличающиеся только перестановкой чисел $a$ и $b$; это объясняется тем, что в пифагоровой тройке $a$ и $b$ можно переставлять. Кроме того, мы видим, что не существует пифагоровой тройки с $b=2$: в этом случае нет подходящего делителя $r$
+
+\end{document}
